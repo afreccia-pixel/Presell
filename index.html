@@ -52,7 +52,7 @@
         <img id="celular-preview" alt="Prévia para celular" hidden>
       </div>
     </div>
-    <p class="hint" id="photos-hint">Anexe os JPGs ou selecione o campo correspondente e cole uma imagem com Ctrl+V. Se enviar só uma foto, ela será usada nas duas telas.</p>
+    <p class="hint" id="photos-hint">Anexe os JPGs ou selecione o campo correspondente e cole uma imagem com Ctrl+V. As fotos são comprimidas automaticamente para WebP. Se enviar só uma, ela será usada nas duas telas.</p>
     <button id="copy" type="submit">Copiar dados da página</button>
     <label id="manual" for="code" hidden>Dados para copiar manualmente
       <textarea id="code" readonly rows="3"></textarea>
@@ -105,15 +105,18 @@
     try {
       const canvas = document.createElement('canvas');
       const context = canvas.getContext('2d');
-      for (const edge of [1200, 1000, 800, 640, 480, 320, 240]) {
+      const maxBytes = Math.max(128, Math.floor(file.size / 5));
+      const maxEncodedLength = Math.min(28000, 'data:image/webp;base64,'.length + 4 * Math.floor(maxBytes / 3));
+      for (let edge = Math.min(1200, Math.max(bitmap.width, bitmap.height)); edge >= 1; edge = Math.floor(edge * 0.8)) {
         const scale = Math.min(1, edge / Math.max(bitmap.width, bitmap.height));
         canvas.width = Math.max(1, Math.round(bitmap.width * scale));
         canvas.height = Math.max(1, Math.round(bitmap.height * scale));
         context.fillStyle = '#fff';
         context.fillRect(0, 0, canvas.width, canvas.height);
         context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-        const code = canvas.toDataURL('image/jpeg', 0.8);
-        if (code.length <= 28000 && code.startsWith('data:image/jpeg;base64,')) return code;
+        const code = canvas.toDataURL('image/webp', 0.82);
+        if (!code.startsWith('data:image/webp;base64,')) throw new Error('WebP indisponível.');
+        if (code.length <= maxEncodedLength) return code;
       }
       throw new Error('Imagem excede o limite.');
     } finally {

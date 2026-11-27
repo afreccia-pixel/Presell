@@ -215,17 +215,31 @@ def assets(folder, product, heading, photo=None):
 
 
 def pasted_photo(value):
-    prefix = "data:image/jpeg;base64,"
-    if not value.startswith(prefix) or len(value) > 48000:
+    header, _, payload = value.partition(",")
+    formats = {"data:image/jpeg;base64": "JPEG", "data:image/webp;base64": "WEBP"}
+    image_format = formats.get(header)
+    if image_format is None or len(value) > 48000:
         raise ValueError("Cole o código da imagem gerado em https://afreccia-pixel.github.io/Presell/.")
     try:
-        raw = base64.b64decode(value[len(prefix):], validate=True)
-        with Image.open(BytesIO(raw), formats=["JPEG"]) as photo:
+        raw = base64.b64decode(payload, validate=True)
+        with Image.open(BytesIO(raw), formats=[image_format]) as photo:
             if max(photo.size) > 1200:
                 raise ValueError("A imagem excede 1200 pixels.")
-            return ImageOps.exif_transpose(photo).convert("RGB")
+            return ImageOps.exif_transpose(photo).convert("RGB"), raw if image_format == "WEBP" else None
     except (binascii.Error, UnidentifiedImageError, OSError, Image.DecompressionBombError):
         raise ValueError("Código de imagem inválido. Copie novamente na tela Gerar Página.") from None
+
+
+def save_product_photo(folder, stem, photo):
+    if photo is None:
+        return None
+    image, webp = photo
+    filename = f"{stem}.webp"
+    if webp is None:
+        image.save(folder / filename, quality=82, method=6)
+    else:
+        (folder / filename).write_bytes(webp)
+    return filename
 
 
 def form_data(value):
@@ -276,16 +290,13 @@ def main():
     if not os.environ.get("GEMINI_API_KEY"):
         parser.error("Configure GEMINI_API_KEY antes de executar.")
     data = research(product, affiliate, language)
-    desktop_path = "produto-computador.jpg" if desktop_photo is not None else None
-    mobile_path = "produto-celular.jpg" if mobile_photo is not None else None
+    folder.mkdir(parents=True)
+    desktop_path = save_product_photo(folder, "produto-computador", desktop_photo)
+    mobile_path = save_product_photo(folder, "produto-celular", mobile_photo)
     product_image = desktop_path or mobile_path or (None if legacy_photo is not None else args.product_image)
     page = render(product, affiliate, language, canonical, data, product_image, mobile_path if desktop_path else None)
-    folder.mkdir(parents=True)
-    if desktop_path:
-        desktop_photo.save(folder / desktop_path, quality=90, optimize=True)
-    if mobile_path:
-        mobile_photo.save(folder / mobile_path, quality=90, optimize=True)
-    assets(folder, product, COPY[language][0], desktop_photo or mobile_photo or legacy_photo)
+    preview_photo = desktop_photo or mobile_photo or legacy_photo
+    assets(folder, product, COPY[language][0], preview_photo[0] if preview_photo else None)
     (folder / "index.html").write_text(page, encoding="utf-8")
     print(f"Revise o rascunho em {folder / 'index.html'}.")
 
