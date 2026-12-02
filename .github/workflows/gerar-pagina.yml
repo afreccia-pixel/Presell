@@ -2,6 +2,10 @@ name: Gerar Página
 on:
   workflow_dispatch:
     inputs:
+      dados_da_pagina:
+        description: Cole os dados do formulário https://afreccia-pixel.github.io/Presell/ (aceita fotos PNG e JPG)
+        type: string
+        required: false
       produto:
         description: Nome do produto
         required: false
@@ -9,8 +13,9 @@ on:
         description: Link do afiliado
         required: false
       imagem:
-        description: foto da pagina do produto
-        required: false     
+        description: URL HTTPS da foto (opcional, para preenchimento manual)
+        type: string
+        required: false
       idioma:
         description: Idioma da página
         type: choice
