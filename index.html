@@ -18,6 +18,8 @@
     .images img { display: block; max-width: 100%; max-height: 11rem; margin-top: .65rem; }
     [hidden], .images img[hidden] { display: none; }
     button { justify-self: start; padding: .7rem 1rem; border: 0; border-radius: .45rem; background: #1d523d; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+    #copy { background: #e9f2ed; color: #173e30; }
     button:disabled { opacity: .6; cursor: wait; }
     a { color: #13533d; font-weight: 650; }
     .hint, #status { margin: 0; }
@@ -40,6 +42,9 @@
         <option value="pt">Português</option>
       </select>
     </label>
+    <label for="resumo">Resumo do produto (opcional para o download)
+      <textarea id="resumo" name="resumo" rows="3" maxlength="3000"></textarea>
+    </label>
     <div class="images">
       <div>
         <label for="computador">Foto PNG ou JPG para computador</label>
@@ -52,18 +57,22 @@
         <img id="celular-preview" alt="Prévia para celular" hidden>
       </div>
     </div>
-    <p class="hint" id="photos-hint">Clique em Escolher arquivo e selecione um PNG ou JPG do seu computador. Ao copiar os dados, o formulário converte as fotos para WebP com meta de reduzir o tamanho em pelo menos 80%. Se anexar só uma foto, ela será usada nas duas telas.</p>
-    <button id="copy" type="submit">Copiar dados da página</button>
+    <p class="hint" id="photos-hint">Clique em Escolher arquivo e selecione um PNG ou JPG do seu computador. Ao gerar a página, o formulário converte as fotos para WebP com meta de reduzir o tamanho em pelo menos 80%. Se anexar só uma foto, ela será usada nas duas telas.</p>
+    <div class="actions">
+      <button id="download" type="submit">Gerar e baixar HTML</button>
+      <button id="copy" type="submit">Copiar dados da página</button>
+    </div>
     <label id="manual" for="code" hidden>Dados para copiar manualmente
       <textarea id="code" readonly rows="3"></textarea>
     </label>
     <p id="status" role="status"></p>
   </form>
-  <p>Abra <a href="https://github.com/afreccia-pixel/Presell/actions/workflows/gerar-pagina.yml">Gerar Página no GitHub</a>, clique em <strong>Run workflow</strong> e cole os dados no campo <strong>dados_da_pagina</strong>.</p>
+  <p>Para gerar com pesquisa do Gemini, copie os dados pelo formulário. Abra <a href="https://github.com/afreccia-pixel/Presell/actions/workflows/gerar-pagina.yml">Gerar Página no GitHub</a>, clique em <strong>Run workflow</strong> e cole os dados no campo <strong>dados_da_pagina</strong>.</p>
 </main>
 <script type="module">
   const form = document.querySelector('#generator');
-  const button = document.querySelector('#copy');
+  const copyButton = document.querySelector('#copy');
+  const downloadButton = document.querySelector('#download');
   const status = document.querySelector('#status');
   const manual = document.querySelector('#manual');
   const output = document.querySelector('#code');
@@ -99,14 +108,14 @@
     });
   }
 
-  async function encode(file) {
+  async function encode(file, forWorkflow) {
     if (!file) return '';
     const bitmap = await createImageBitmap(file);
     try {
       const canvas = document.createElement('canvas');
       const context = canvas.getContext('2d');
       const maxBytes = Math.max(128, Math.floor(file.size / 5));
-      const maxEncodedLength = Math.min(28000, 'data:image/webp;base64,'.length + 4 * Math.floor(maxBytes / 3));
+      const maxEncodedLength = Math.min(forWorkflow ? 28000 : Infinity, 'data:image/webp;base64,'.length + 4 * Math.floor(maxBytes / 3));
       for (let edge = Math.min(1200, Math.max(bitmap.width, bitmap.height)); edge >= 1; edge = Math.floor(edge * 0.8)) {
         const scale = Math.min(1, edge / Math.max(bitmap.width, bitmap.height));
         canvas.width = Math.max(1, Math.round(bitmap.width * scale));
@@ -126,22 +135,72 @@
     }
   }
 
+
+  const htmlTemplate = "\u003c!doctype html>\n\u003chtml lang=\"{language}\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>{title}\u003c/title>\n\u003cmeta name=\"description\" content=\"{description}\">\n\u003clink rel=\"icon\" href=\"{favicon}\" type=\"image/png\" sizes=\"96x96\">\n\u003cstyle>\n* { box-sizing: border-box; }\nbody { margin: 0; background: #f5f2ec; color: #26372e; font: 1rem/1.65 system-ui, sans-serif; }\n.hero { display: grid; justify-items: center; gap: clamp(1rem, 2.6vw, 2rem); padding: clamp(1.75rem, 5vw, 3.5rem) 1rem; background: radial-gradient(ellipse at 50% 65%, #fafff7 0%, #e4eee1 55%, #cbded1 100%); text-align: center; }\n.hero h1 { margin: 0; max-width: 100%; overflow-wrap: anywhere; color: #173e30; font: 600 clamp(2.75rem, 7vw, 5rem)/1 Georgia, serif; letter-spacing: -.055em; }\n.hero picture { display: block; width: min(100%, 32rem); }\n.product-photo { display: block; width: 100%; height: clamp(9rem, 32svh, 16rem); object-fit: contain; filter: drop-shadow(0 .65rem .48rem #193e302e); }\n.hero-action { width: min(100%, 22rem); }\n.cta { display: flex; justify-content: center; align-items: center; gap: .75rem; min-height: 3.25rem; padding: .75rem 1.25rem; border-radius: .75rem; background: #1d523d; color: white; font-weight: 750; text-decoration: none; box-shadow: 0 .45rem 1rem #123d3429; }\n.cta:hover { background: #133b2a; }\na:focus-visible, summary:focus-visible { outline: 3px solid #9d6025; outline-offset: 4px; }\n.shell { width: min(46rem, calc(100% - 2rem)); margin: clamp(1rem, 4vw, 2.25rem) auto; padding: clamp(1.15rem, 4vw, 2rem); background: #fff; border: 1px solid #e4e8df; border-radius: 1rem; }\n.purchase-details a { color: #205640; text-underline-offset: .2em; }\n.purchase-details p { margin: .5rem 0; }\n.purchase-details h2 { margin: 1rem 0 0; font-size: 1.15rem; }\n.purchase-details summary { cursor: pointer; font-weight: 700; }\n@media (max-width: 650px) {\n  .product-photo { height: clamp(8rem, 27svh, 11rem); }\n}\n\u003c/style>\n\u003c!-- GOOGLE ADS: cole aqui a tag base, se ainda nao estiver instalada nesta pagina. -->\n\u003c/head>\n\u003cbody>\n\u003cmain>\n\u003csection class=\"hero\" aria-labelledby=\"product\">\n\u003ch1 id=\"product\">{product}\u003c/h1>\n{picture}\n\u003cdiv class=\"hero-action\">\n\u003ca class=\"cta\" href=\"{offer}\" rel=\"sponsored noopener\">{button} \u003cspan aria-hidden=\"true\">→\u003c/span>\u003c/a>\n\u003c/div>\n\u003c/section>\n\u003cdiv class=\"shell purchase-details\">\n\u003cdetails open>\u003csummary>{guide}\u003c/summary>\n\u003csection>\u003ch2>{info_heading}\u003c/h2>\n\u003cp>{description}\u003c/p>\u003c/section>\n\u003ca href=\"{offer}\" rel=\"sponsored noopener\">{source_label}\u003c/a>\n\u003c/details>\n\u003c/div>\n\u003c/main>\n\u003c!-- GOOGLE ADS: cole aqui o snippet de conversao por clique e associe aos links da oferta usando o rotulo deste produto. -->\n\u003c/body>\n\u003c/html>\n";
+  const favicon = document.querySelector('link[rel="icon"]').href;
+  const translations = {
+    en: ['Shopping guide', 'View seller’s offer', 'Product information', 'Source', 'Check the current offer for product details, available options, and purchase terms.'],
+    de: ['Kaufratgeber', 'Zum Angebot des Anbieters', 'Produktinformationen', 'Quelle', 'Details zum Produkt, verfügbare Optionen und Kaufbedingungen finden Sie im aktuellen Angebot.'],
+    pt: ['Guia de compra', 'Ver oferta do vendedor', 'Informações do produto', 'Fonte', 'Consulte a oferta atual para conferir os detalhes do produto, as opções disponíveis e as condições de compra.']
+  };
+
+  function escapeHtml(value) {
+    const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    return value.replace(/[&<>"']/g, character => entities[character]);
+  }
+
+  function makePage(name, affiliate, locale, summary, desktop, mobile) {
+    const [guide, offerLabel, heading, source, fallback] = translations[locale];
+    const product = escapeHtml(name);
+    const picture = desktop || mobile
+      ? '<picture>' + (desktop && mobile ? '<source media="(max-width: 650px)" srcset="' + escapeHtml(mobile) + '">' : '') +
+        '<img class="product-photo" src="' + escapeHtml(desktop || mobile) + '" alt="' + product + '"></picture>'
+      : '';
+    const fields = {
+      language: locale, title: escapeHtml(name + ' | ' + guide), description: escapeHtml(summary || fallback),
+      favicon, product, picture, offer: escapeHtml(affiliate), button: escapeHtml(offerLabel),
+      guide: escapeHtml(guide), info_heading: escapeHtml(heading), source_label: escapeHtml(source)
+    };
+    return htmlTemplate.replace(/\{([a-z_]+)\}/g, (placeholder, field) => Object.hasOwn(fields, field) ? fields[field] : placeholder);
+  }
+
+  function downloadPage(name, html) {
+    const filename = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'pagina';
+    const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename + '.html';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
   form.addEventListener('input', () => { manual.hidden = true; });
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const name = form.elements.produto.value.trim();
-    const affiliate = new URL(form.elements.afiliado.value);
-    if (!name || affiliate.protocol !== 'https:' || affiliate.username || affiliate.password) {
+    const affiliate = URL.canParse(form.elements.afiliado.value) ? new URL(form.elements.afiliado.value) : null;
+    if (!name || !affiliate || affiliate.protocol !== 'https:' || affiliate.username || affiliate.password) {
       status.textContent = 'Informe o nome do produto e um link válido que comece com HTTPS.';
       return;
     }
     manual.hidden = true;
-    button.disabled = true;
-    status.textContent = 'Preparando dados…';
+    const forWorkflow = event.submitter === copyButton;
+    const language = form.elements.idioma.value;
+    const summary = form.elements.resumo.value.trim();
+    copyButton.disabled = downloadButton.disabled = true;
+    status.textContent = forWorkflow ? 'Preparando dados…' : 'Gerando HTML…';
     try {
       const files = ['computador', 'celular'].map(id => pasted[id] || document.getElementById(id).files[0]);
-      const [computador, celular] = await Promise.all(files.map(encode));
-      const data = JSON.stringify({ produto: name, afiliado: affiliate.href, idioma: form.elements.idioma.value, computador, celular });
+      const [computador, celular] = await Promise.all(files.map(file => encode(file, forWorkflow)));
+      if (!forWorkflow) {
+        downloadPage(name, makePage(name, affiliate.href, language, summary, computador, celular));
+        status.textContent = 'Download iniciado. Abra o arquivo HTML para conferir a página.';
+        return;
+      }
+      const data = JSON.stringify({ produto: name, afiliado: affiliate.href, idioma: language, computador, celular });
       if (new TextEncoder().encode(data).length > 60000) {
         status.textContent = 'Os dados excedem o limite. Tente um link de afiliado mais curto.';
         return;
@@ -158,7 +217,7 @@
     } catch {
       status.textContent = 'Não foi possível ler uma das imagens. Selecione um PNG ou JPG válido e tente novamente.';
     } finally {
-      button.disabled = false;
+      copyButton.disabled = downloadButton.disabled = false;
     }
   });
 </script>
