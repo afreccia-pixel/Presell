@@ -257,7 +257,11 @@ def form_data(value):
             raise ValueError
         return fields
     except (KeyError, TypeError, ValueError):
-        raise ValueError("Dados da página inválidos. Copie novamente em https://afreccia-pixel.github.io/Presell/.") from None
+        raise ValueError(
+            "O campo dados_da_pagina aceita somente o código copiado pelo botão "
+            "'Copiar dados da página'. Anexe o PNG no formulário "
+            "https://afreccia-pixel.github.io/Presell/ e cole o código inteiro no GitHub."
+        ) from None
 
 
 def main():
