@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       dados_da_pagina:
-        description: Cole os dados do formulário https://afreccia-pixel.github.io/Presell/ (aceita fotos PNG e JPG)
+        description: Cole somente o código obtido em “Copiar dados da página” no formulário https://afreccia-pixel.github.io/Presell/. Para preenchimento manual sem anexo, deixe este campo vazio.
         type: string
         required: false
       produto:
