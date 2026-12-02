@@ -42,17 +42,17 @@
     </label>
     <div class="images">
       <div>
-        <label for="computador">Imagem JPG para computador</label>
-        <input id="computador" type="file" accept=".jpg,.jpeg,image/jpeg" aria-describedby="photos-hint">
+        <label for="computador">Foto PNG ou JPG para computador</label>
+        <input id="computador" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" aria-describedby="photos-hint">
         <img id="computador-preview" alt="Prévia para computador" hidden>
       </div>
       <div>
-        <label for="celular">Imagem JPG para celular</label>
-        <input id="celular" type="file" accept=".jpg,.jpeg,image/jpeg" aria-describedby="photos-hint">
+        <label for="celular">Foto PNG ou JPG para celular</label>
+        <input id="celular" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" aria-describedby="photos-hint">
         <img id="celular-preview" alt="Prévia para celular" hidden>
       </div>
     </div>
-    <p class="hint" id="photos-hint">Anexe os JPGs ou selecione o campo correspondente e cole uma imagem com Ctrl+V. As fotos são comprimidas automaticamente para WebP. Se enviar só uma, ela será usada nas duas telas.</p>
+    <p class="hint" id="photos-hint">Anexe as fotos em PNG ou JPG ou selecione o campo correspondente e cole uma imagem com Ctrl+V. As fotos são comprimidas automaticamente para WebP. Se enviar só uma, ela será usada nas duas telas.</p>
     <button id="copy" type="submit">Copiar dados da página</button>
     <label id="manual" for="code" hidden>Dados para copiar manualmente
       <textarea id="code" readonly rows="3"></textarea>
@@ -154,7 +154,7 @@
         status.textContent = 'Pressione Ctrl+C ou ⌘C para copiar os dados selecionados.';
       }
     } catch {
-      status.textContent = 'Não foi possível ler uma das imagens. Selecione um JPG válido e tente novamente.';
+      status.textContent = 'Não foi possível ler uma das imagens. Selecione um PNG ou JPG válido e tente novamente.';
     } finally {
       button.disabled = false;
     }
