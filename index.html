@@ -52,7 +52,7 @@
         <img id="celular-preview" alt="Prévia para celular" hidden>
       </div>
     </div>
-    <p class="hint" id="photos-hint">Anexe as fotos em PNG ou JPG ou selecione o campo correspondente e cole uma imagem com Ctrl+V. As fotos são comprimidas automaticamente para WebP. Se enviar só uma, ela será usada nas duas telas.</p>
+    <p class="hint" id="photos-hint">Clique em Escolher arquivo e selecione um PNG ou JPG do seu computador. Ao copiar os dados, o formulário converte as fotos para WebP com meta de reduzir o tamanho em pelo menos 80%. Se anexar só uma foto, ela será usada nas duas telas.</p>
     <button id="copy" type="submit">Copiar dados da página</button>
     <label id="manual" for="code" hidden>Dados para copiar manualmente
       <textarea id="code" readonly rows="3"></textarea>
@@ -114,9 +114,11 @@
         context.fillStyle = '#fff';
         context.fillRect(0, 0, canvas.width, canvas.height);
         context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-        const code = canvas.toDataURL('image/webp', 0.82);
-        if (!code.startsWith('data:image/webp;base64,')) throw new Error('WebP indisponível.');
-        if (code.length <= maxEncodedLength) return code;
+        for (const quality of [0.82, 0.65, 0.5]) {
+          const code = canvas.toDataURL('image/webp', quality);
+          if (!code.startsWith('data:image/webp;base64,')) throw new Error('WebP indisponível.');
+          if (code.length <= maxEncodedLength) return code;
+        }
       }
       throw new Error('Imagem excede o limite.');
     } finally {
