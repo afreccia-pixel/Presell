@@ -4,175 +4,62 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAABM0lEQVR42u3bTQ6CMBAGUCEewAt4Et3qofU4XsS9SATSdqb4viVBM32Z/oSkw+l6Och8RgSAAAECBAgQIEACCBAgQIAA7SvHJHW8no/pw/PtHl7YEP7B7CtNHqZIoJ80GZjGLnQ2vN830LbRhhgFTLG5cX5MooWv7Q1o7W4Vvrs1BZqOduFQN/+w74Pi8kEG7vRj7ORK8m8ZO2htU/zdOaiXVFykGx9bKrVYFaCoU28NpsJAgTSVmMb96ZStxCLdCihP+5StRwc1AcrWPgWr0kGAAAECBAgQIEACCBAgQIAAAQIkgAABAgQIECBAAggQIECAAAECBEhqAmW4nlypKh3UCihbE5WqRwc1BMrTRAUrcdsnAiiEqaf7YtYgQAIIECBAgAABAgRIAAECBAgQIED/mTeytVO7kif//gAAAABJRU5ErkJggg==" type="image/png" sizes="96x96">
+  <link rel="icon" type="image/png" sizes="96x96">
   <title>Gerar Página | Presell</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: #f3f7f5; color: #173e30; font: 1rem/1.5 system-ui, sans-serif; }
-    main { width: min(44rem, calc(100% - 2rem)); margin: clamp(1rem, 5vw, 3rem) auto; }
-    form { display: grid; gap: 1rem; padding: clamp(1rem, 4vw, 2rem); border: 1px solid #ccdcd3; border-radius: 1rem; background: white; }
+    body { margin: 0; background: #eef2f8; color: #122644; font: 1rem/1.5 system-ui, sans-serif; }
+    main { width: min(42rem, calc(100% - 2rem)); margin: clamp(1rem, 5vw, 3rem) auto; }
+    form { display: grid; gap: 1rem; padding: clamp(1rem, 4vw, 2rem); border: 1px solid #ccd6e5; border-radius: 1rem; background: white; }
     label { display: block; font-weight: 650; }
-    input, select, textarea { display: block; width: 100%; margin-top: .3rem; padding: .65rem; font: inherit; color: inherit; border: 1px solid #709489; border-radius: .4rem; }
+    input, textarea { display: block; width: 100%; margin-top: .3rem; padding: .65rem; font: inherit; color: inherit; border: 1px solid #71839e; border-radius: .4rem; }
     input[type="file"] { border-style: dashed; }
-    .images { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
-    .images img { display: block; max-width: 100%; max-height: 11rem; margin-top: .65rem; }
-    [hidden], .images img[hidden] { display: none; }
-    button { justify-self: start; padding: .7rem 1rem; border: 0; border-radius: .45rem; background: #1d523d; color: white; font: inherit; font-weight: 700; cursor: pointer; }
-    .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-    #copy { background: #e9f2ed; color: #173e30; }
-    button:disabled { opacity: .6; cursor: wait; }
-    a { color: #13533d; font-weight: 650; }
-    .hint, #status { margin: 0; }
+    small { display: block; margin-top: .3rem; color: #465775; font-weight: 400; }
+    button { justify-self: start; padding: .7rem 1rem; border: 0; border-radius: .45rem; background: #142b50; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .65; cursor: wait; }
+    #status { margin: 0; }
+    #status:empty { display: none; }
   </style>
 </head>
 <body>
 <main>
-  <h1>Gerar Página</h1>
+  <h1>Gerar página de afiliado</h1>
   <form id="generator">
-    <label for="produto">Nome do produto
-      <input id="produto" name="produto" maxlength="100" required>
+    <label>Nome do produto
+      <input name="produto" required>
     </label>
-    <label for="afiliado">Link do afiliado
-      <input id="afiliado" name="afiliado" type="url" maxlength="2000" placeholder="https://" required>
+    <label>Link de afiliado
+      <input name="afiliado" type="url" placeholder="https://" required>
     </label>
-    <label for="idioma">Idioma da página
-      <select id="idioma" name="idioma">
-        <option value="en">Inglês</option>
-        <option value="de">Alemão</option>
-        <option value="pt">Português</option>
-      </select>
+    <label>Captura da página do produto em PNG
+      <input name="captura" type="file" accept=".png,image/png" required>
+      <small>Gera as imagens para computador e celular com redução de pelo menos 80% em bytes.</small>
     </label>
-    <label for="resumo">Resumo do produto (opcional para o download)
-      <textarea id="resumo" name="resumo" rows="3" maxlength="3000"></textarea>
+    <label>Foto do produto para a miniatura da Busca do Google
+      <input name="miniatura" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" required>
     </label>
-    <div class="images">
-      <div>
-        <label for="computador">Foto de fundo da página (PNG ou JPG)</label>
-        <input id="computador" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" aria-describedby="photos-hint">
-        <img id="computador-preview" alt="Prévia da foto de fundo" hidden>
-      </div>
-      <div>
-        <label for="celular">Foto do produto para miniatura (PNG ou JPG)</label>
-        <input id="celular" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" aria-describedby="photos-hint">
-        <img id="celular-preview" alt="Prévia da miniatura do produto" hidden>
-      </div>
-    </div>
-    <p class="hint" id="photos-hint">Clique em Escolher arquivo e selecione um PNG ou JPG do seu computador. Ao gerar a página, o formulário converte as fotos para WebP com meta de reduzir o tamanho em pelo menos 80%. O fundo se ajusta ao computador e ao celular. O ZIP inclui as fotos selecionadas e o index.html.</p>
-    <div class="actions">
-      <button id="download" type="submit">Gerar HTML e baixar ZIP</button>
-      <button id="copy" type="submit">Copiar dados da página</button>
-    </div>
-    <label id="manual" for="code" hidden>Dados para copiar manualmente
-      <textarea id="code" readonly rows="3"></textarea>
+    <label>Descrição do produto para a Busca do Google
+      <textarea name="descricao" rows="3" required></textarea>
+      <small>Escreva uma ou duas frases em inglês, o idioma do modelo. O texto fica nos metadados.</small>
     </label>
+    <small>O Google decide se usa a foto e a descrição nos resultados da Busca.</small>
+    <button type="submit">Gerar página e baixar ZIP</button>
     <p id="status" role="status"></p>
   </form>
-  <p>Para gerar com pesquisa do Gemini, copie os dados pelo formulário. Abra <a href="https://github.com/afreccia-pixel/Presell/actions/workflows/gerar-pagina.yml">Gerar Página no GitHub</a>, clique em <strong>Run workflow</strong> e cole os dados no campo <strong>dados_da_pagina</strong>.</p>
 </main>
 <script type="module">
   const form = document.querySelector('#generator');
-  const copyButton = document.querySelector('#copy');
-  const downloadButton = document.querySelector('#download');
+  const button = form.querySelector('button');
   const status = document.querySelector('#status');
-  const manual = document.querySelector('#manual');
-  const output = document.querySelector('#code');
-  const pasted = {};
-
-  for (const id of ['computador', 'celular']) {
-    const input = document.querySelector('#' + id);
-    const preview = document.querySelector('#' + id + '-preview');
-    let previewUrl;
-    function show(file) {
-      URL.revokeObjectURL(previewUrl);
-      preview.hidden = !file;
-      if (file) {
-        previewUrl = URL.createObjectURL(file);
-        preview.src = previewUrl;
-      } else {
-        preview.removeAttribute('src');
-      }
-    }
-    input.addEventListener('change', () => {
-      delete pasted[id];
-      input.setCustomValidity('');
-      show(input.files[0]);
-    });
-    input.addEventListener('paste', (event) => {
-      const file = [...event.clipboardData.items].find(item => item.kind === 'file' && item.type.startsWith('image/'))?.getAsFile();
-      if (!file) return;
-      event.preventDefault();
-      input.value = '';
-      input.setCustomValidity('');
-      pasted[id] = file;
-      show(file);
-    });
-  }
-
-  async function encode(file, forWorkflow) {
-    if (!file) return '';
-    const bitmap = await createImageBitmap(file);
-    try {
-      const canvas = document.createElement('canvas');
-      const context = canvas.getContext('2d');
-      const maxBytes = Math.max(128, Math.floor(file.size / 5));
-      const maxEncodedLength = Math.min(forWorkflow ? 28000 : Infinity, 'data:image/webp;base64,'.length + 4 * Math.floor(maxBytes / 3));
-      for (let edge = Math.min(1200, Math.max(bitmap.width, bitmap.height)); edge >= 1; edge = Math.floor(edge * 0.8)) {
-        const scale = Math.min(1, edge / Math.max(bitmap.width, bitmap.height));
-        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-        context.fillStyle = '#fff';
-        context.fillRect(0, 0, canvas.width, canvas.height);
-        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-        for (const quality of [0.82, 0.65, 0.5]) {
-          const code = canvas.toDataURL('image/webp', quality);
-          if (!code.startsWith('data:image/webp;base64,')) throw new Error('WebP indisponível.');
-          if (code.length <= maxEncodedLength) return code;
-        }
-      }
-      throw new Error('Imagem excede o limite.');
-    } finally {
-      bitmap.close();
-    }
-  }
-
-
-  const htmlTemplate = "\u003c!doctype html>\n\u003chtml lang=\"{language}\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>{title}\u003c/title>\n\u003cmeta name=\"description\" content=\"{description}\">\n{thumbnailMeta}\n\u003clink rel=\"icon\" href=\"{favicon}\" type=\"image/png\" sizes=\"96x96\">\n\u003cstyle>\n* { box-sizing: border-box; }\nbody { margin: 0; background: #f5f2ec; color: #26372e; font: 1rem/1.65 system-ui, sans-serif; }\n.hero { display: grid; align-content: center; justify-items: center; gap: 1.25rem; min-height: 100svh; padding: 2rem 1rem; background: #163126; {background} background-position: center; background-size: cover; color: white; text-align: center; }\n.hero h1 { text-shadow: 0 2px 12px #0008; }\n.cookie-notice { position: fixed; inset: 0; width: min(480px, calc(100% - 32px)); max-width: none; max-height: calc(100% - 32px); margin: auto; overflow: auto; padding: 36px 32px 28px; border: 0; border-radius: 18px; background: white; color: #080808; text-align: center; }\n.cookie-notice::backdrop { background: rgb(0 0 0 / 52%); }\nbody:has(.cookie-notice[open]) { overflow: hidden; }\nbody:has(.cookie-notice[open]) .hero > * { visibility: hidden; }\n.cookie-notice h2 { margin: 0 0 12px; font-size: clamp(1.25rem, 5vw, 1.625rem); font-weight: 600; line-height: 1.4; }\n.cookie-notice h2:focus { outline: none; }\n.cookie-notice p { margin: 0; color: #606060; font-size: clamp(.9375rem, 4vw, 1.0625rem); line-height: 1.45; }\n.cookie-close { position: absolute; top: 4px; right: 6px; width: 44px; height: 44px; border: 0; background: transparent; color: inherit; font: 2rem/1 system-ui, sans-serif; display: grid; place-items: center; text-decoration: none; cursor: pointer; }\n.cookie-offer { display: grid; place-items: center; width: min(100%, 320px); min-height: 48px; margin: 20px auto 0; padding: .5rem 1rem; border-radius: 12px; background: #050505; color: white; font-size: clamp(1rem, 3.5vw, 1.125rem); font-weight: 650; text-decoration: none; }\n@media (max-width: 600px) {\n  .cookie-notice { padding: 38px 18px 20px; }\n  .cookie-close { top: 5px; right: 6px; }\n  .cookie-offer { min-height: 44px; margin-top: 16px; }\n}\n.hero h1 { margin: 0; max-width: 100%; overflow-wrap: anywhere; color: white; font: 600 clamp(2.75rem, 7vw, 5rem)/1 Georgia, serif; letter-spacing: -.055em; }\n.product-photo { display: block; max-width: min(100%, 18rem); max-height: 16rem; object-fit: contain; margin: .75rem 0; }\n.hero-action { width: min(100%, 22rem); }\n.cta { display: flex; justify-content: center; align-items: center; gap: .75rem; min-height: 3.25rem; padding: .75rem 1.25rem; border-radius: .75rem; background: #1d523d; color: white; font-weight: 750; text-decoration: none; box-shadow: 0 .45rem 1rem #123d3429; }\n.cta:hover { background: #133b2a; }\na:focus-visible, summary:focus-visible { outline: 3px solid #9d6025; outline-offset: 4px; }\n.shell { width: min(46rem, calc(100% - 2rem)); margin: clamp(1rem, 4vw, 2.25rem) auto; padding: clamp(1.15rem, 4vw, 2rem); background: #fff; border: 1px solid #e4e8df; border-radius: 1rem; }\n.purchase-details a { color: #205640; text-underline-offset: .2em; }\n.purchase-details p { margin: .5rem 0; }\n.purchase-details h2 { margin: 1rem 0 0; font-size: 1.15rem; }\n.purchase-details summary { cursor: pointer; font-weight: 700; }\n@media (max-width: 650px) {\n  .product-photo { height: clamp(8rem, 27svh, 11rem); }\n}\n\u003c/style>\n\u003c!-- GOOGLE ADS: cole aqui a tag base, se ainda nao estiver instalada nesta pagina. -->\n\u003c/head>\n\u003cbody>\n\u003cmain>\n\u003csection class=\"hero\" aria-labelledby=\"product\">\n\u003ch1 id=\"product\">{product}\u003c/h1>\n\u003cdiv class=\"hero-action\">\n\u003ca class=\"cta\" href=\"{offer}\" rel=\"sponsored noopener\">{button} \u003cspan aria-hidden=\"true\">→\u003c/span>\u003c/a>\n\u003c/div>\n\u003c/section>\n\u003cdiv class=\"shell purchase-details\">\n\u003cdetails open>\u003csummary>{guide}\u003c/summary>\n\u003csection>\u003ch2>{info_heading}\u003c/h2>\n\u003cp>{description}\u003c/p>{productImage}\u003c/section>\n\u003ca href=\"{offer}\" rel=\"sponsored noopener\">{source_label}\u003c/a>\n\u003c/details>\n\u003c/div>\n\u003c/main>\n\u003cdialog class=\"cookie-notice\" aria-labelledby=\"cookie-title\">\n\u003ca class=\"cookie-close\" href=\"{offer}\" rel=\"sponsored noopener\" aria-label=\"{cookieOfferLabel}\" title=\"{cookieOfferLabel}\">×\u003c/a>\n\u003ch2 id=\"cookie-title\" tabindex=\"-1\" autofocus>{cookieLabel}\u003c/h2>\n\u003cp>{cookieMessage}\u003c/p>\n\u003ca class=\"cookie-offer\" href=\"{offer}\" rel=\"sponsored noopener\">{cookieButton}\u003c/a>\n\u003c/dialog>\n\u003cscript>document.querySelector('.cookie-notice').showModal();\u003c/script>\n\u003c!-- GOOGLE ADS: cole aqui o snippet de conversao por clique e associe aos links da oferta usando o rotulo deste produto. -->\n\u003c/body>\n\u003c/html>\n";
-  const favicon = document.querySelector('link[rel="icon"]').href;
-  const translations = {
-    en: ['Shopping guide', 'View seller’s offer', 'Product information', 'Source', 'Check the current offer for product details, available options, and purchase terms.'],
-    de: ['Kaufratgeber', 'Zum Angebot des Anbieters', 'Produktinformationen', 'Quelle', 'Details zum Produkt, verfügbare Optionen und Kaufbedingungen finden Sie im aktuellen Angebot.'],
-    pt: ['Guia de compra', 'Ver oferta do vendedor', 'Informações do produto', 'Fonte', 'Consulte a oferta atual para conferir os detalhes do produto, as opções disponíveis e as condições de compra.']
-  };
+  // URL HTTPS da pasta que receberá as subpastas de produto, com barra final.
+  // Exemplo: https://www.example.com/ofertas/
+  const publicBaseUrl = '';
+  const thumbnailFile = 'produto-miniatura.webp';
+  const htmlTemplate = "\u003c!DOCTYPE html>\n\u003chtml lang=\"en\">\n\u003chead>\n  \u003cmeta charset=\"UTF-8\">\n  \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  \u003cmeta http-equiv=\"Cache-Control\" content=\"no-cache, no-store, must-revalidate\">\n  \u003cmeta http-equiv=\"Pragma\" content=\"no-cache\">\n  \u003cmeta http-equiv=\"Expires\" content=\"0\">\n  \u003ctitle>yusleep\u003c/title>\n  \u003clink rel=\"icon\" href=\"https://produtivi.nyc3.digitaloceanspaces.com/favicons/presell-21494-favicon.png\">\n  \u003cscript async src=\"https://googletagmanager.com\">\u003c/script>\n\u003cscript>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'AW-1841166564');\n\u003c/script>\n\u003c!-- HubTrackeador -->\n\u003cscript data-pixel-id=\"px_1793837854061_63fkekrb7\" data-platform=\"Clickbank\" src=\"https://hubfie.com.br/hubtracker.min.js?v=8\">\u003c/script>\n  \u003cstyle>\n    * {\n      margin: 0;\n      padding: 0;\n      box-sizing: border-box;\n    }\n\n    body {\n      margin: 0;\n      padding: 0;\n      overflow-x: hidden;\n      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;\n    }\n\n    .page-container {\n      min-height: 100vh;\n      position: relative;\n      margin: 0;\n      padding: 0;\n    }\n\n    .screenshot-background {\n      min-height: 100vh;\n      height: 100vh;\n      position: fixed;\n      top: 0;\n      left: 0;\n      right: 0;\n      bottom: 0;\n      background-color: #f3f4f6;\n      overflow: hidden;\n    }\n\n    .screenshot-img {\n      position: absolute;\n      top: 0;\n      left: 0;\n      width: 100vw;\n      height: 100vh;\n      object-fit: cover;\n      object-position: top left;\n      z-index: 1;\n    }\n\n    .screenshot-mobile {\n      display: none;\n    }\n\n    @media (max-width: 768px) {\n      .screenshot-desktop {\n        display: none;\n      }\n      .screenshot-mobile {\n        display: block;\n      }\n      .screenshot-background {\n        position: relative;\n        height: auto;\n        min-height: 100vh;\n      }\n      .screenshot-mobile {\n        position: relative;\n        width: 100%;\n        height: auto;\n        object-fit: initial;\n        object-position: initial;\n      }\n    }\n\n    .modal-overlay {\n      position: fixed;\n      top: 0;\n      left: 0;\n      right: 0;\n      bottom: 0;\n      background-color: rgba(0, 0, 0, 0.5);\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      padding: 16px;\n      z-index: 100;\n      cursor: pointer;\n    }\n\n    .modal-content {\n      background-color: white;\n      border-radius: 12px;\n      max-width: 500px;\n      width: 100%;\n      padding: 40px;\n      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);\n      text-align: center;\n      position: relative;\n    }\n\n    .modal-close {\n      position: absolute;\n      top: 16px;\n      right: 16px;\n      color: #000;\n      background: none;\n      border: none;\n      cursor: pointer;\n      padding: 8px;\n      font-size: 24px;\n      line-height: 1;\n    }\n\n    .modal-title {\n      font-size: 24px;\n      font-weight: 600;\n      color: #000;\n      margin-bottom: 16px;\n      margin-top: 0;\n    }\n\n    .modal-text {\n      font-size: 16px;\n      color: #666;\n      margin-bottom: 32px;\n      line-height: 1.5;\n    }\n\n    .modal-button {\n      background-color: #000;\n      color: white;\n      padding: 12px 24px;\n      border-radius: 8px;\n      border: none;\n      cursor: pointer;\n      font-size: 16px;\n      font-weight: 600;\n      width: 100%;\n    }\n\n    .modal-button:hover {\n      opacity: 0.9;\n    }\n\n    /* Country Modal Styles */\n    .country-options {\n      display: flex;\n      flex-wrap: wrap;\n      gap: 16px;\n      margin-bottom: 24px;\n    }\n\n    .country-card {\n      flex: 1 1 calc(50% - 8px);\n      min-width: 120px;\n      border: 2px solid #e5e5e5;\n      border-radius: 12px;\n      padding: 24px 16px;\n      cursor: pointer;\n      transition: all 0.2s ease;\n      display: flex;\n      flex-direction: column;\n      align-items: center;\n      justify-content: center;\n      min-height: 120px;\n    }\n\n    .country-card:hover {\n      border-color: #000;\n      background-color: #f9f9f9;\n    }\n\n    /* Borda escura: bandeira com faixa branca (Polônia, Indonésia, Malta) sumia\n       no fundo branco do card e parecia só uma linha vermelha. */\n    .country-flag {\n      width: 80px;\n      height: auto;\n      margin-bottom: 8px;\n      border: 1px solid #181818;\n      border-radius: 4px;\n      display: block;\n    }\n\n    .country-card-text {\n      font-size: 16px;\n      font-weight: 500;\n      color: #333;\n      text-align: center;\n    }\n\n    .skip-link {\n      color: #666;\n      text-decoration: underline;\n      font-size: 14px;\n      cursor: pointer;\n      background: none;\n      border: none;\n      padding: 0;\n    }\n\n    .skip-link:hover {\n      color: #000;\n    }\n\n    @media (max-width: 480px) {\n      .country-options {\n        flex-direction: column;\n      }\n\n      .country-card {\n        min-height: 100px;\n      }\n\n      .country-flag {\n        width: 60px;\n      }\n    }\n\n    /* Captcha Modal Styles */\n    .captcha-image {\n      width: 100%;\n      max-width: 300px;\n      margin: 0 auto 24px auto;\n      display: block;\n      border-radius: 8px;\n      border: 1px solid #e5e5e5;\n    }\n\n    /* Gender Modal Styles */\n    .gender-options {\n      display: flex;\n      gap: 16px;\n      margin-bottom: 24px;\n    }\n\n    .gender-card {\n      flex: 1;\n      border: 2px solid #e5e5e5;\n      border-radius: 12px;\n      padding: 24px 16px;\n      cursor: pointer;\n      transition: all 0.2s ease;\n      display: flex;\n      flex-direction: column;\n      align-items: center;\n      justify-content: center;\n      min-height: 120px;\n    }\n\n    .gender-card:hover {\n      border-color: #000;\n      background-color: #f9f9f9;\n    }\n\n    .gender-icon {\n      font-size: 48px;\n      margin-bottom: 8px;\n    }\n\n    .gender-card-text {\n      font-size: 16px;\n      font-weight: 500;\n      color: #333;\n    }\n\n    /* Age Modal Styles */\n    .age-options {\n      display: flex;\n      gap: 16px;\n      margin-bottom: 24px;\n    }\n\n    .age-card {\n      flex: 1;\n      border: 2px solid #e5e5e5;\n      border-radius: 12px;\n      padding: 20px 16px;\n      cursor: pointer;\n      transition: all 0.2s ease;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      min-height: 80px;\n    }\n\n    .age-card:hover {\n      border-color: #000;\n      background-color: #f9f9f9;\n    }\n\n    .age-card-text {\n      font-size: 18px;\n      font-weight: 600;\n      color: #333;\n    }\n\n    @media (max-width: 480px) {\n      .gender-options, .age-options {\n        flex-direction: column;\n      }\n    }\n\n    /* O modal-overlay inteiro é um \u003ca>: clicar em qualquer lugar (o modal OU o\n       fundo com o screenshot) navega por LINK, sem JavaScript. Os elementos de\n       dentro são visuais (div/span) e o clique neles borbulha para este link.\n       color/decoration neutralizados para o texto interno não herdar aparência\n       de link. */\n    a.modal-overlay { text-decoration: none; color: inherit; }\n\n    /* Tipos sem modal: a página inteira é um link (clique em qualquer lugar leva\n       à oferta). Substitui o antigo auto-redirect por JavaScript. */\n    .fullpage-link { position: fixed; inset: 0; z-index: 50; display: block; }\n  \u003c/style>\n\u003c/head>\n\u003cbody>\n  \u003cdiv class=\"page-container\">\n    \u003cdiv class=\"screenshot-background\">\n      \u003cimg src=\"https://produtivi.nyc3.cdn.digitaloceanspaces.com/screenshots/presell-21494-desktop.png\" alt=\"Preview\" class=\"screenshot-img screenshot-desktop\">\n      \u003cimg src=\"https://produtivi.nyc3.cdn.digitaloceanspaces.com/screenshots/presell-21494-mobile.png\" alt=\"Preview\" class=\"screenshot-img screenshot-mobile\">\n    \u003c/div>\n\n    \n    \u003ca class=\"modal-overlay\" href=\"https://d3519hicd-6b2gpnxcsclaesaj.hop.clickbank.net\">\n      \u003cdiv class=\"modal-content\">\n        \u003cspan class=\"modal-close\">×\u003c/span>\n        \u003ch2 class=\"modal-title\">Cookie Settings\u003c/h2>\n        \u003cp class=\"modal-text\">We use cookies and similar technologies to help personalize content, tailor and measure ads, and provide a better experience. By clicking accept, you agree to this as described in our Cookie Policy.\u003c/p>\n        \u003cdiv class=\"modal-button\">\n          Yes, I accept\n        \u003c/div>\n      \u003c/div>\n    \u003c/a>\n    \n    \n  \u003c/div>\n\n  \n\u003c/body>\n\u003c/html>\n";
 
   function escapeHtml(value) {
     const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
     return value.replace(/[&<>"']/g, character => entities[character]);
-  }
-
-  const cookieCopy = {
-    en: ['Cookie Settings', 'We use cookies and similar technologies to help personalize content, tailor and measure ads, and provide a better experience. By clicking accept, you agree to this as described in our Cookie Policy.', 'Yes, I accept', 'Open the offer'],
-    de: ['Cookie-Einstellungen', 'Wir verwenden Cookies und ähnliche Technologien, um Inhalte zu personalisieren, Anzeigen anzupassen und zu messen und das Nutzererlebnis zu verbessern. Wenn Sie auf Akzeptieren klicken, stimmen Sie dem wie in unserer Cookie-Richtlinie beschrieben zu.', 'Ja, ich akzeptiere', 'Angebot öffnen'],
-    pt: ['Configurações de cookies', 'Usamos cookies e tecnologias semelhantes para personalizar conteúdo, ajustar e medir anúncios e proporcionar uma experiência melhor. Ao clicar em aceitar, você concorda com isso conforme descrito em nossa Política de Cookies.', 'Sim, eu aceito', 'Abrir a oferta']
-  };
-
-  function makePage(name, affiliate, locale, summary, desktop, thumbnailName) {
-    const [guide, offerLabel, heading, source, fallback] = translations[locale];
-    const [cookieLabel, cookieMessage, cookieButton, cookieOfferLabel] = cookieCopy[locale];
-    const product = escapeHtml(name);
-    const background = desktop
-      ? 'background-image: url("' + desktop + '");'
-      : '';
-    const thumbnailMeta = thumbnailName
-      ? '<meta property="og:image" content="' + thumbnailName + '">' +
-        '<meta name="twitter:image" content="' + thumbnailName + '">'
-      : '';
-    const fields = {
-      language: locale, title: escapeHtml(name + ' | ' + guide), description: escapeHtml(summary || fallback),
-      favicon: "favicon.png", product, background, thumbnailMeta,
-      productImage: thumbnailName ? '<img class="product-photo" src="' + thumbnailName + '" alt="' + product + '" loading="lazy">' : '', cookieLabel, cookieMessage, cookieButton, cookieOfferLabel, offer: escapeHtml(affiliate), button: escapeHtml(offerLabel),
-      guide: escapeHtml(guide), info_heading: escapeHtml(heading), source_label: escapeHtml(source)
-    };
-    return htmlTemplate.replace(/\{([a-zA-Z_]+)\}/g, (placeholder, field) => Object.hasOwn(fields, field) ? fields[field] : placeholder);
   }
 
   function productSlug(name) {
@@ -227,20 +114,101 @@
     return new Blob([...localParts, ...directory, end.buffer], { type: 'application/zip' });
   }
 
-  function imageBytes(dataUrl) {
-    return Uint8Array.from(atob(dataUrl.split(',')[1]), char => char.charCodeAt(0));
+  function makePage(name, affiliate, description, thumbnailUrl) {
+    const replacements = new Map([
+      ['<title>yusleep</title>', '<title>' + escapeHtml(name) + '</title>'],
+      ['https://produtivi.nyc3.digitaloceanspaces.com/favicons/presell-21494-favicon.png', './favicon.png'],
+      ['https://produtivi.nyc3.cdn.digitaloceanspaces.com/screenshots/presell-21494-desktop.png', './produto-desktop.webp'],
+      ['https://produtivi.nyc3.cdn.digitaloceanspaces.com/screenshots/presell-21494-mobile.png', './produto-mobile.webp'],
+      ['https://d3519hicd-6b2gpnxcsclaesaj.hop.clickbank.net', escapeHtml(affiliate)],
+      ['</head>', '  <meta name="description" content="' + escapeHtml(description) + '">\n' +
+        (thumbnailUrl ? '  <meta property="og:image" content="' + escapeHtml(thumbnailUrl) + '">\n' : '') +
+        '</head>']
+    ]);
+    // A única leitura do texto original também evita substituir conteúdo digitado.
+    const pattern = [...replacements.keys()].map(key => key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    return htmlTemplate.replace(new RegExp(pattern, 'g'), match => replacements.get(match));
   }
 
-  function downloadPackage(slug, name, affiliate, language, summary, background, thumbnail) {
-    const backgroundName = background ? slug + '-fundo.webp' : '';
-    const thumbnailName = thumbnail ? slug + '-miniatura.webp' : '';
-    const html = makePage(name, affiliate, language, summary, backgroundName, thumbnailName);
-    const files = [
-      [slug + '/index.html', new TextEncoder().encode(html)],
-      [slug + '/favicon.png', imageBytes(favicon)]
-    ];
-    if (background) files.push([slug + '/' + backgroundName, imageBytes(background)]);
-    if (thumbnail) files.push([slug + '/' + thumbnailName, imageBytes(thumbnail)]);
+  async function readImage(file, pngOnly) {
+    const header = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+    const png = [137, 80, 78, 71, 13, 10, 26, 10].every((byte, index) => header[index] === byte);
+    const jpg = header[0] === 255 && header[1] === 216 && header[2] === 255;
+    const webp = String.fromCharCode(...header.slice(0, 4)) === 'RIFF' &&
+      String.fromCharCode(...header.slice(8, 12)) === 'WEBP';
+    if (png || (!pngOnly && (jpg || webp))) {
+      try {
+        return await createImageBitmap(file);
+      } catch {
+        // Report the affected input below.
+      }
+    }
+    throw new Error(pngOnly ? 'Selecione uma captura PNG válida.' : 'Selecione uma foto válida em PNG, JPG ou WebP.');
+  }
+
+  function canvasBlob(canvas, type, quality) {
+    return new Promise((resolve, reject) => {
+      canvas.toBlob(blob => {
+        if (blob?.type === type) resolve(blob);
+        else reject(new Error('O navegador não conseguiu gerar a imagem em ' + type + '.'));
+      }, type, quality);
+    });
+  }
+
+  async function encodeImage(bitmap, maxWidth, target = Infinity) {
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    let scale = Math.min(1, maxWidth / bitmap.width, 8192 / bitmap.height, Math.sqrt(16000000 / (bitmap.width * bitmap.height)));
+
+    try {
+      for (;;) {
+        canvas.width = Math.max(1, Math.floor(bitmap.width * scale));
+        canvas.height = Math.max(1, Math.floor(bitmap.height * scale));
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+
+        for (const quality of [0.86, 0.72, 0.56, 0.4, 0.25]) {
+          const image = await canvasBlob(canvas, 'image/webp', quality);
+          if (image.size <= target) return image;
+        }
+        if (canvas.width === 1 && canvas.height === 1) {
+          throw new Error('Não foi possível reduzir a captura em 80%. Tente outro PNG.');
+        }
+        scale *= 0.8;
+      }
+    } finally {
+      canvas.width = canvas.height = 1;
+    }
+  }
+
+  function makeFavicon() {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 96;
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#142b50';
+    context.fillRect(0, 0, 96, 96);
+    context.strokeStyle = '#fff';
+    context.lineWidth = 5;
+    context.beginPath();
+    context.moveTo(38, 39);
+    context.lineTo(38, 32);
+    context.bezierCurveTo(38, 19, 58, 19, 58, 32);
+    context.lineTo(58, 39);
+    context.stroke();
+    context.fillStyle = '#fff';
+    context.beginPath();
+    context.moveTo(28, 37);
+    context.lineTo(68, 37);
+    context.lineTo(74, 75);
+    context.lineTo(22, 75);
+    context.closePath();
+    context.fill();
+    return canvas.toDataURL('image/png');
+  }
+
+  const favicon = makeFavicon();
+  document.querySelector('link[rel="icon"]').href = favicon;
+
+  function downloadZip(slug, files) {
     const url = URL.createObjectURL(makeZip(files));
     const link = document.createElement('a');
     link.href = url;
@@ -251,47 +219,52 @@
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
 
-  form.addEventListener('input', () => { manual.hidden = true; });
-  form.addEventListener('submit', async (event) => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
     const name = form.elements.produto.value.trim();
-    const affiliate = URL.canParse(form.elements.afiliado.value) ? new URL(form.elements.afiliado.value) : null;
-    if (!name || !affiliate || affiliate.protocol !== 'https:' || affiliate.username || affiliate.password) {
-      status.textContent = 'Informe o nome do produto e um link válido que comece com HTTPS.';
+    const affiliate = form.elements.afiliado.value.trim();
+    const description = form.elements.descricao.value.trim();
+    const captureFile = form.elements.captura.files[0];
+    const photoFile = form.elements.miniatura.files[0];
+    const affiliateUrl = URL.canParse(affiliate) ? new URL(affiliate) : null;
+    if (!name || !description || !affiliateUrl || !['https:', 'http:'].includes(affiliateUrl.protocol)) {
+      status.textContent = 'Preencha o nome, a descrição e um link de afiliado HTTP ou HTTPS válido.';
       return;
     }
-    manual.hidden = true;
-    const forWorkflow = event.submitter === copyButton;
-    const language = form.elements.idioma.value;
-    const summary = form.elements.resumo.value.trim();
-    copyButton.disabled = downloadButton.disabled = true;
-    status.textContent = forWorkflow ? 'Preparando dados…' : 'Preparando ZIP…';
+
+    button.disabled = true;
+    status.textContent = 'Processando as imagens…';
+    let capture;
+    let photo;
+
     try {
-      const files = ['computador', 'celular'].map(id => pasted[id] || document.getElementById(id).files[0]);
-      const [computador, celular] = await Promise.all(files.map(file => encode(file, forWorkflow)));
-      if (!forWorkflow) {
-        downloadPackage(productSlug(name), name, affiliate.href, language, summary, computador, celular);
-        status.textContent = 'Download do ZIP iniciado. Extraia a pasta e envie seu conteúdo ao GitHub Pages.';
-        return;
-      }
-      const data = JSON.stringify({ produto: name, afiliado: affiliate.href, idioma: language, computador, celular });
-      if (new TextEncoder().encode(data).length > 60000) {
-        status.textContent = 'Os dados excedem o limite. Tente um link de afiliado mais curto.';
-        return;
-      }
-      try {
-        await navigator.clipboard.writeText(data);
-        status.textContent = 'Dados copiados. Cole no campo dados_da_pagina do GitHub.';
-      } catch {
-        output.value = data;
-        manual.hidden = false;
-        output.select();
-        status.textContent = 'Pressione Ctrl+C ou ⌘C para copiar os dados selecionados.';
-      }
-    } catch {
-      status.textContent = 'Não foi possível ler uma das imagens. Selecione um PNG ou JPG válido e tente novamente.';
+      const slug = productSlug(name);
+      const thumbnailUrl = publicBaseUrl ? new URL(slug + '/' + thumbnailFile, publicBaseUrl).href : '';
+      capture = await readImage(captureFile, true);
+      const target = Math.floor(captureFile.size / 5);
+      const desktop = await encodeImage(capture, 1920, target);
+      const mobile = await encodeImage(capture, 768, target);
+      capture.close();
+      capture = null;
+      photo = await readImage(photoFile, false);
+      const thumbnail = await encodeImage(photo, 1600);
+
+      const files = [
+        ['index.html', new TextEncoder().encode(makePage(name, affiliate, description, thumbnailUrl))],
+        ['produto-desktop.webp', new Uint8Array(await desktop.arrayBuffer())],
+        ['produto-mobile.webp', new Uint8Array(await mobile.arrayBuffer())],
+        [thumbnailFile, new Uint8Array(await thumbnail.arrayBuffer())],
+        ['favicon.png', Uint8Array.from(atob(favicon.split(',')[1]), char => char.charCodeAt(0))]
+      ];
+      downloadZip(slug, files);
+      status.textContent = 'Download iniciado. Para publicar, extraia os arquivos na pasta ' + slug + '/.' +
+        (thumbnailUrl ? '' : ' A URL pública da miniatura ainda precisa ser configurada.');
+    } catch (error) {
+      status.textContent = error.message || 'Não foi possível gerar a página.';
     } finally {
-      copyButton.disabled = downloadButton.disabled = false;
+      capture?.close();
+      photo?.close();
+      button.disabled = false;
     }
   });
 </script>
